@@ -1,0 +1,238 @@
+/* ─── Auth Page Layout ───────────────────────────────────────────────── */
+
+/* Full-page gradient background unique to auth pages */
+.auth-page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 50%, #1a1040 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animated blobs in the background */
+.auth-page::before,
+.auth-page::after {
+    content: '';
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.35;
+    animation: blobFloat 8s ease-in-out infinite;
+}
+.auth-page::before {
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, #2563EB, transparent);
+    top: -100px;
+    left: -100px;
+}
+.auth-page::after {
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, #38BDF8, transparent);
+    bottom: -80px;
+    right: -80px;
+    animation-delay: -4s;
+}
+@keyframes blobFloat {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(20px, -20px) scale(1.05); }
+}
+
+/* Top corner theme toggle */
+.auth-topbar {
+    position: fixed;
+    top: 1rem;
+    right: 1.5rem;
+    z-index: 10;
+}
+
+/* Glass card */
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+    background: rgba(255, 255, 255, 0.07);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 2.5rem 2.75rem;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    position: relative;
+    z-index: 2;
+}
+
+/* Logo */
+.auth-logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #60A5FA, #38BDF8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    display: block;
+    margin-bottom: .25rem;
+}
+.auth-logo-sub {
+    font-size: .75rem;
+    color: rgba(255,255,255,.45);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+}
+
+/* Headings */
+.auth-card h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: .35rem;
+}
+.auth-card .auth-subtitle {
+    color: rgba(255,255,255,.55);
+    font-size: .9rem;
+    margin-bottom: 1.75rem;
+}
+
+/* Override form controls for dark glass context */
+.auth-card .form-label { color: rgba(255,255,255,.75); }
+.auth-card .form-control {
+    background: rgba(255,255,255,.08);
+    border-color: rgba(255,255,255,.15);
+    color: #fff;
+    border-radius: 10px;
+}
+.auth-card .form-control::placeholder { color: rgba(255,255,255,.35); }
+.auth-card .form-control:focus {
+    border-color: rgba(96,165,250,.7);
+    background: rgba(255,255,255,.12);
+    box-shadow: 0 0 0 3px rgba(96,165,250,.2);
+}
+select.form-control option { background: #1e293b; color: #fff; }
+
+/* Submit button */
+.auth-card .btn-primary {
+    width: 100%;
+    justify-content: center;
+    padding: .8rem;
+    font-size: 1rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563EB, #1d4ed8);
+    border: none;
+    margin-top: .5rem;
+}
+.auth-card .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, #1d4ed8, #1e40af);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(37,99,235,.4);
+}
+
+/* Footer link */
+.auth-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: rgba(255,255,255,.45);
+    font-size: .9rem;
+}
+.auth-footer a { color: #60A5FA; font-weight: 500; }
+.auth-footer a:hover { color: #93c5fd; }
+
+/* Row layout for two-column form fields */
+.auth-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+/* Gender radios */
+.radio-group {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+}
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    color: rgba(255,255,255,.7);
+    cursor: pointer;
+    font-size: .9rem;
+}
+.radio-group input[type="radio"] { accent-color: #60A5FA; }
+
+/* Password strength bar */
+.pwd-strength-wrap {
+    height: 4px;
+    background: rgba(255,255,255,.1);
+    border-radius: 2px;
+    margin-top: 6px;
+    overflow: hidden;
+}
+#pwd-strength {
+    height: 100%;
+    width: 0%;
+    transition: width .35s ease, background-color .35s ease;
+    border-radius: 2px;
+}
+
+/* Remember me / Forgot password row */
+.auth-extras {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .5rem;
+}
+.auth-extras label {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    color: rgba(255,255,255,.6);
+    font-size: .85rem;
+    cursor: pointer;
+}
+.auth-extras input[type="checkbox"] { accent-color: #60A5FA; }
+.auth-extras a { color: #60A5FA; font-size: .85rem; }
+
+/* Step progress for multi-step form */
+.step-progress {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 2rem;
+}
+.step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .35rem;
+}
+.step-circle {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: .8rem;
+    font-weight: 600;
+    color: rgba(255,255,255,.4);
+    transition: all .3s;
+}
+.step-item.active .step-circle { border-color: #2563EB; background: #2563EB; color: #fff; }
+.step-item.done .step-circle { border-color: var(--success); background: var(--success); color: #fff; }
+.step-label { font-size: .7rem; color: rgba(255,255,255,.4); white-space: nowrap; }
+.step-item.active .step-label { color: rgba(255,255,255,.8); }
+.step-line { width: 48px; height: 2px; background: rgba(255,255,255,.15); margin-bottom: 1.1rem; }
+.step-line.done { background: var(--success); }
+
+@media (max-width: 520px) {
+    .auth-card { padding: 2rem 1.5rem; }
+    .auth-form-row { grid-template-columns: 1fr; }
+    .step-line { width: 24px; }
+}

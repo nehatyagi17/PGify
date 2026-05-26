@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Add PG – PGify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><span class="sidebar-logo">🏠 PGify</span></div>
+        <nav class="sidebar-nav">
+            <a href="/owner/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="/owner/pgs"><span class="nav-icon">🏠</span> My PGs</a>
+            <a href="/owner/add-pg" class="active"><span class="nav-icon">➕</span> Add PG</a>
+            <a href="/owner/rooms"><span class="nav-icon">🚪</span> Rooms</a>
+            <a href="/owner/payments"><span class="nav-icon">💳</span> Payments</a>
+            <div class="sidebar-divider"></div>
+            <a href="#" id="logout-btn"><span class="nav-icon">🚪</span> Logout</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">O</div>
+                <div class="user-info"><div class="user-name" id="sidebar-name">Owner</div><div class="user-role">Owner</div></div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">☰</button>
+                <h1 class="topbar-title">Add New PG</h1>
+            </div>
+            <div class="topbar-right"><button id="theme-toggle" class="theme-toggle">🌙</button></div>
+        </header>
+        <main class="page-content">
+            <div class="add-pg-page">
+                <!-- Step Progress -->
+                <div class="step-progress" style="margin-bottom:2rem">
+                    <div class="step-item active" id="step-indicator-1">
+                        <div class="step-circle">1</div>
+                        <div class="step-label">Basic Info</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" id="step-indicator-2">
+                        <div class="step-circle">2</div>
+                        <div class="step-label">Amenities</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" id="step-indicator-3">
+                        <div class="step-circle">3</div>
+                        <div class="step-label">Location</div>
+                    </div>
+                    <div class="step-line"></div>
+                    <div class="step-item" id="step-indicator-4">
+                        <div class="step-circle">4</div>
+                        <div class="step-label">Review</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <!-- Step 1: Basic Info -->
+                    <div class="step-form-section active" id="step-1">
+                        <h3 class="mb-3">Step 1: Basic Information</h3>
+                        <div class="form-group">
+                            <label class="form-label">PG Name *</label>
+                            <input type="text" id="pg-name" class="form-control" placeholder="e.g. Sunrise PG for Girls" required>
+                        </div>
+                        <div style="display:grid;grid-template-columns:2fr 1fr;gap:1rem">
+                            <div class="form-group">
+                                <label class="form-label">Full Address *</label>
+                                <input type="text" id="pg-address" class="form-control" placeholder="Street address">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">City *</label>
+                                <input type="text" id="pg-city" class="form-control" placeholder="Delhi" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">Description</label>
+                            <textarea id="pg-desc" class="form-control" rows="3" placeholder="Describe your PG — facilities, rules, nearby landmarks…"></textarea>
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1rem">
+                            <div class="form-group">
+                                <label class="form-label">Gender Allowed *</label>
+                                <select id="pg-gender" class="form-control" required>
+                                    <option value="">Select</option>
+                                    <option value="male">Male Only</option>
+                                    <option value="female">Female Only</option>
+                                    <option value="both">Both Genders</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Min Rent (₹) *</label>
+                                <input type="number" id="pg-rent-min" class="form-control" placeholder="5000" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Max Rent (₹) *</label>
+                                <input type="number" id="pg-rent-max" class="form-control" placeholder="12000" min="0" required>
+                            </div>
+                        </div>
+                        <div class="step-nav">
+                            <span></span>
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">Next: Amenities →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Amenities -->
+                    <div class="step-form-section" id="step-2">
+                        <h3 class="mb-3">Step 2: Select Amenities</h3>
+                        <div class="amenity-grid">
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="WiFi"><span class="amenity-icon">📶</span> WiFi</label>
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="AC"><span class="amenity-icon">❄️</span> AC</label>
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="Food"><span class="amenity-icon">🍽️</span> Food</label>
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="Laundry"><span class="amenity-icon">👕</span> Laundry</label>
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="Parking"><span class="amenity-icon">🅿️</span> Parking</label>
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="CCTV"><span class="amenity-icon">📹</span> CCTV</label>
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="Geyser"><span class="amenity-icon">🚿</span> Geyser</label>
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="Power Backup"><span class="amenity-icon">⚡</span> Power Backup</label>
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="Gym"><span class="amenity-icon">💪</span> Gym</label>
+                            <label class="amenity-checkbox"><input type="checkbox" name="pg-amenity" value="Library"><span class="amenity-icon">📚</span> Study Room</label>
+                        </div>
+                        <div class="step-nav">
+                            <button type="button" class="btn btn-ghost" onclick="prevStep()">← Back</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">Next: Location →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Location -->
+                    <div class="step-form-section" id="step-3">
+                        <h3 class="mb-1">Step 3: Set PG Location</h3>
+                        <p class="text-muted mb-2" style="font-size:.9rem">Click on the map to place a pin at your PG location. This helps students find you.</p>
+                        <div id="location-map" style="height:320px;border-radius:10px;border:1.5px solid var(--border);background:var(--surface2);display:flex;align-items:center;justify-content:center;color:var(--muted)">
+                            📍 Add your Google Maps API key to enable the location picker
+                        </div>
+                        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem">
+                            <div class="form-group">
+                                <label class="form-label">Latitude (auto-filled)</label>
+                                <input type="number" step="any" id="pg-lat" class="form-control" placeholder="28.6139">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Longitude (auto-filled)</label>
+                                <input type="number" step="any" id="pg-lng" class="form-control" placeholder="77.2090">
+                            </div>
+                        </div>
+                        <div class="step-nav">
+                            <button type="button" class="btn btn-ghost" onclick="prevStep()">← Back</button>
+                            <button type="button" class="btn btn-primary" onclick="nextStep()">Next: Review →</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 4: Review & Submit -->
+                    <div class="step-form-section" id="step-4">
+                        <h3 class="mb-3">Step 4: Review & Submit</h3>
+                        <div class="card" style="background:var(--surface2)">
+                            <div id="review-summary" style="font-size:.95rem">
+                                <p>Please go back and fill in all details to see the summary here.</p>
+                            </div>
+                        </div>
+                        <p class="text-muted mt-2" style="font-size:.85rem">⚠️ Your PG will be reviewed by an admin before going live. This usually takes 24 hours.</p>
+                        <div class="step-nav">
+                            <button type="button" class="btn btn-ghost" onclick="prevStep()">← Back</button>
+                            <button type="button" id="submit-pg-btn" class="btn btn-primary" onclick="submitAddPG()">🚀 Submit for Approval</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/booking.js"></script>
+<script>
+// Toggle amenity checkbox visual state
+document.querySelectorAll('.amenity-checkbox input').forEach(chk => {
+    chk.addEventListener('change', function(){
+        this.closest('.amenity-checkbox').classList.toggle('checked', this.checked);
+    });
+});
+
+// On step 4, populate summary
+const origNextStep = window.nextStep;
+window.nextStep = function() {
+    origNextStep();
+    if (window.currentStep === 4) populateReview();
+};
+
+function populateReview() {
+    const name = document.getElementById('pg-name')?.value;
+    const city = document.getElementById('pg-city')?.value;
+    const gender = document.getElementById('pg-gender')?.value;
+    const min = document.getElementById('pg-rent-min')?.value;
+    const max = document.getElementById('pg-rent-max')?.value;
+    const amenities = Array.from(document.querySelectorAll('input[name="pg-amenity"]:checked')).map(b => b.value);
+    const lat = document.getElementById('pg-lat')?.value;
+    const lng = document.getElementById('pg-lng')?.value;
+
+    document.getElementById('review-summary').innerHTML = `
+        <table class="table-styled">
+            <tr><td class="text-muted" style="width:140px">PG Name</td><td><strong>${name || '—'}</strong></td></tr>
+            <tr><td class="text-muted">City</td><td>${city || '—'}</td></tr>
+            <tr><td class="text-muted">Gender</td><td>${gender || '—'}</td></tr>
+            <tr><td class="text-muted">Rent Range</td><td>₹${min || 0} – ₹${max || 0}/mo</td></tr>
+            <tr><td class="text-muted">Amenities</td><td>${amenities.length ? amenities.join(', ') : 'None selected'}</td></tr>
+            <tr><td class="text-muted">Coordinates</td><td>${lat && lng ? `${lat}, ${lng}` : 'Not set'}</td></tr>
+        </table>`;
+}
+
+// Step indicator sync (override goToStep to update indicators)
+const origGoToStep = window.goToStep;
+window.goToStep = function(n) {
+    origGoToStep(n);
+    document.querySelectorAll('[id^="step-indicator-"]').forEach((el, i) => {
+        el.classList.remove('active', 'done');
+        if (i + 1 === n) el.classList.add('active');
+        if (i + 1 < n) el.classList.add('done');
+    });
+};
+
+(async function(){
+    const res = await apiCall('/api/auth/me');
+    if (!res.success) { window.location.href = '/login'; return; }
+    document.getElementById('sidebar-name').textContent = res.data.name;
+    document.getElementById('sidebar-avatar').textContent = res.data.name.charAt(0).toUpperCase();
+})();
+</script>
+<!-- Uncomment and add your Maps key to enable location picker:
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY&callback=initLocationPicker" async defer></script>
+-->
+</body>
+</html>

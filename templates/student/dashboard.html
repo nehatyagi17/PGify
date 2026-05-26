@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Student Dashboard – PGify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body data-page="student-dashboard">
+
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <span class="sidebar-logo">🏠 PGify</span>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="/student/dashboard" class="active"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="/student/search"><span class="nav-icon">🔍</span> Find a PG</a>
+            <a href="/student/booking"><span class="nav-icon">📅</span> My Booking</a>
+            <a href="/student/complaints"><span class="nav-icon">📢</span> Complaints</a>
+            <a href="/student/profile"><span class="nav-icon">👤</span> Profile</a>
+            <div class="sidebar-divider"></div>
+            <a href="#" id="logout-btn"><span class="nav-icon">🚪</span> Logout</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">S</div>
+                <div class="user-info">
+                    <div class="user-name" id="sidebar-name">Student</div>
+                    <div class="user-role">Student</div>
+                </div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main -->
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">☰</button>
+                <h1 class="topbar-title">Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <button id="theme-toggle" class="theme-toggle">🌙</button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <!-- Welcome Banner -->
+            <div class="welcome-banner">
+                <div class="welcome-text">
+                    <h2>Hello, <span id="welcome-name">there</span> 👋</h2>
+                    <p>Here's what's happening with your stay today.</p>
+                </div>
+                <div class="welcome-emoji">🎓</div>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon blue">📅</div>
+                    <div>
+                        <div class="stat-value" id="stat-booking">—</div>
+                        <div class="stat-label">Booking Status</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon yellow">💳</div>
+                    <div>
+                        <div class="stat-value" id="stat-payments">—</div>
+                        <div class="stat-label">Pending Payments</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon red">📢</div>
+                    <div>
+                        <div class="stat-value" id="stat-complaints">—</div>
+                        <div class="stat-label">Open Complaints</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">⭐</div>
+                    <div>
+                        <div class="stat-value" id="stat-reviews">—</div>
+                        <div class="stat-label">Reviews Given</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Current Booking Card -->
+            <div class="card booking-card mb-3">
+                <div class="section-header">
+                    <h3 class="section-title">Current Booking</h3>
+                    <a href="/student/booking" class="btn btn-ghost btn-sm">View All →</a>
+                </div>
+                <div id="current-booking-body">
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+            </div>
+
+            <!-- Recent Payments -->
+            <div class="card mb-3">
+                <div class="section-header">
+                    <h3 class="section-title">Recent Payments</h3>
+                    <a href="/student/search" class="btn btn-primary btn-sm">Find PG</a>
+                </div>
+                <div class="table-container">
+                    <table class="table-styled">
+                        <thead>
+                            <tr>
+                                <th>Month</th>
+                                <th>PG</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                                <th>Receipt</th>
+                            </tr>
+                        </thead>
+                        <tbody id="payments-tbody">
+                            <tr><td colspan="5" class="text-center text-muted">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <a href="/student/search" class="btn btn-primary">🔍 Find a PG</a>
+                <a href="/student/complaints" class="btn btn-secondary">📢 File a Complaint</a>
+                <a href="/student/booking" class="btn btn-ghost">📅 My Booking</a>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script>
+// Load user info for sidebar and welcome banner
+(async function(){
+    const res = await apiCall('/api/auth/me');
+    if (!res.success) { window.location.href = '/login'; return; }
+    const u = res.data;
+    document.getElementById('welcome-name').textContent = u.name.split(' ')[0];
+    document.getElementById('sidebar-name').textContent = u.name;
+    document.getElementById('sidebar-avatar').textContent = u.name.charAt(0).toUpperCase();
+})();
+</script>
+</body>
+</html>

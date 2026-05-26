@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Rooms – PGify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><span class="sidebar-logo">🏠 PGify</span></div>
+        <nav class="sidebar-nav">
+            <a href="/owner/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="/owner/pgs"><span class="nav-icon">🏠</span> My PGs</a>
+            <a href="/owner/add-pg"><span class="nav-icon">➕</span> Add PG</a>
+            <a href="/owner/rooms" class="active"><span class="nav-icon">🚪</span> Rooms</a>
+            <a href="/owner/payments"><span class="nav-icon">💳</span> Payments</a>
+            <div class="sidebar-divider"></div>
+            <a href="#" id="logout-btn"><span class="nav-icon">🚪</span> Logout</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">O</div>
+                <div class="user-info"><div class="user-name" id="sidebar-name">Owner</div><div class="user-role">Owner</div></div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">☰</button>
+                <h1 class="topbar-title">Room Management</h1>
+            </div>
+            <div class="topbar-right"><button id="theme-toggle" class="theme-toggle">🌙</button></div>
+        </header>
+        <main class="page-content">
+            <!-- Add Room Form -->
+            <div class="card mb-3">
+                <h3 class="section-title mb-2">Add New Room</h3>
+                <form id="add-room-form" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;align-items:end">
+                    <div class="form-group" style="margin:0">
+                        <label class="form-label">PG ID</label>
+                        <input type="number" id="room-pg-id" class="form-control" placeholder="PG ID" required>
+                    </div>
+                    <div class="form-group" style="margin:0">
+                        <label class="form-label">Room Number</label>
+                        <input type="text" id="room-number" class="form-control" placeholder="e.g. A-101">
+                    </div>
+                    <div class="form-group" style="margin:0">
+                        <label class="form-label">Capacity</label>
+                        <input type="number" id="room-capacity" class="form-control" placeholder="2" min="1">
+                    </div>
+                    <div class="form-group" style="margin:0">
+                        <label class="form-label">Rent (₹/mo)</label>
+                        <input type="number" id="room-rent" class="form-control" placeholder="6000" min="0">
+                    </div>
+                    <button type="submit" class="btn btn-primary">+ Add Room</button>
+                </form>
+            </div>
+
+            <!-- Rooms Table -->
+            <div class="card">
+                <div class="section-header">
+                    <h3 class="section-title">All Rooms</h3>
+                    <div style="display:flex;gap:.5rem;align-items:center">
+                        <label class="form-label" style="margin:0;font-size:.85rem">Filter PG:</label>
+                        <input type="number" id="filter-pg-id" class="form-control" placeholder="PG ID" style="width:100px">
+                        <button class="btn btn-ghost btn-sm" onclick="loadRoomsForPG()">Load</button>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="table-styled">
+                        <thead>
+                            <tr><th>Room No.</th><th>Capacity</th><th>Occupied</th><th>Rent</th><th>Status</th></tr>
+                        </thead>
+                        <tbody id="rooms-tbody">
+                            <tr><td colspan="5" class="text-center text-muted">Enter a PG ID above to load rooms.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+<script>
+document.getElementById('add-room-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pgId = document.getElementById('room-pg-id').value;
+    const payload = {
+        room_number: document.getElementById('room-number').value,
+        capacity: parseInt(document.getElementById('room-capacity').value),
+        rent: parseInt(document.getElementById('room-rent').value),
+    };
+    const res = await apiCall(`/api/owner/pgs/${pgId}/rooms`, 'POST', payload);
+    if (res.success) { showToast('Room added!', 'success'); loadRoomsForPG(pgId); }
+    else showToast(res.message, 'error');
+});
+
+async function loadRoomsForPG(pgId) {
+    pgId = pgId || document.getElementById('filter-pg-id').value;
+    if (!pgId) { showToast('Enter a PG ID', 'error'); return; }
+    const res = await apiCall(`/api/owner/pgs/${pgId}/rooms`);
+    const tbody = document.getElementById('rooms-tbody');
+    if (!res.success || !res.data?.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="text-center text-muted">No rooms found for this PG.</td></tr>`;
+        return;
+    }
+    tbody.innerHTML = res.data.map(r => `
+        <tr>
+            <td>${r.room_number}</td>
+            <td>${r.capacity}</td>
+            <td>${r.occupied}</td>
+            <td>₹${r.rent.toLocaleString('en-IN')}/mo</td>
+            <td><span class="badge badge-${r.status === 'available' ? 'approved' : r.status === 'maintenance' ? 'pending' : 'rejected'}">${r.status}</span></td>
+        </tr>`).join('');
+}
+
+// Pre-fill from URL param ?pg=
+const pgParam = new URLSearchParams(window.location.search).get('pg');
+if (pgParam) { document.getElementById('filter-pg-id').value = pgParam; loadRoomsForPG(pgParam); }
+
+(async function(){
+    const res = await apiCall('/api/auth/me');
+    if (res.success) {
+        document.getElementById('sidebar-name').textContent = res.data.name;
+        document.getElementById('sidebar-avatar').textContent = res.data.name.charAt(0).toUpperCase();
+    }
+})();
+</script>
+</body>
+</html>

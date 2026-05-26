@@ -1,0 +1,312 @@
+/* dashboard.css — Styles specific to all dashboard pages */
+/* Global layout is in style.css; this file adds dashboard-specific polish */
+
+/* ─── Welcome Banner ─────────────────────────────────────────────────── */
+.welcome-banner {
+    background: linear-gradient(135deg, var(--primary) 0%, #1e40af 50%, #1a237e 100%);
+    border-radius: var(--radius);
+    padding: 1.75rem 2rem;
+    margin-bottom: 2rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+}
+.welcome-banner::before {
+    content: '';
+    position: absolute;
+    right: -40px;
+    top: -40px;
+    width: 200px;
+    height: 200px;
+    background: rgba(255,255,255,.06);
+    border-radius: 50%;
+}
+.welcome-banner::after {
+    content: '';
+    position: absolute;
+    right: 60px;
+    bottom: -60px;
+    width: 150px;
+    height: 150px;
+    background: rgba(255,255,255,.06);
+    border-radius: 50%;
+}
+.welcome-text h2 {
+    color: #fff;
+    font-size: 1.5rem;
+    margin-bottom: .25rem;
+}
+.welcome-text p { color: rgba(255,255,255,.7); font-size: .9rem; }
+.welcome-emoji { font-size: 3rem; position: relative; z-index: 1; }
+
+/* ─── Booking Status Card ─────────────────────────────────────────────── */
+.booking-card {
+    border-left: 4px solid var(--primary);
+}
+.booking-card .booking-detail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+.booking-detail-item label {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+    font-weight: 600;
+    display: block;
+    margin-bottom: .2rem;
+}
+.booking-detail-item span { font-weight: 600; }
+
+/* ─── Quick Actions ───────────────────────────────────────────────────── */
+.quick-actions {
+    display: flex;
+    gap: .75rem;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+}
+
+/* ─── Owner-specific booking table actions ────────────────────────────── */
+.action-btns { display: flex; gap: .5rem; }
+
+/* ─── PG Cards (My PGs list) ─────────────────────────────────────────── */
+.pg-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.25rem;
+}
+.pg-list-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface);
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+}
+.pg-list-card:hover { box-shadow: var(--shadow); transform: translateY(-2px); }
+.pg-list-card-img {
+    height: 140px;
+    background: linear-gradient(135deg, #1e3a5f, #0f172a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,.3);
+    font-size: 2.5rem;
+    overflow: hidden;
+}
+.pg-list-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.pg-list-card-body { padding: 1.25rem; }
+.pg-list-card-title { font-weight: 700; margin-bottom: .25rem; }
+.pg-list-card-city { color: var(--muted); font-size: .85rem; margin-bottom: .75rem; }
+.pg-list-card-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: .75rem;
+}
+.pg-list-card-footer {
+    display: flex;
+    gap: .5rem;
+    padding-top: .75rem;
+    border-top: 1px solid var(--border);
+}
+
+/* ─── Search Page ─────────────────────────────────────────────────────── */
+.search-layout {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+.search-filters {
+    width: 280px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 80px;
+}
+.search-results { flex: 1; min-width: 0; }
+
+.filter-card { padding: 1.25rem; }
+.filter-section { margin-bottom: 1.5rem; }
+.filter-section:last-child { margin-bottom: 0; }
+.filter-label {
+    font-weight: 600;
+    font-size: .85rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--muted);
+    margin-bottom: .75rem;
+    display: block;
+}
+.checkbox-group { display: flex; flex-direction: column; gap: .5rem; }
+.checkbox-group label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .9rem;
+    cursor: pointer;
+    color: var(--text);
+}
+.checkbox-group input[type="checkbox"] { accent-color: var(--primary); }
+.radio-filter-group { display: flex; flex-direction: column; gap: .5rem; }
+.radio-filter-group label {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .9rem;
+    cursor: pointer;
+}
+.radio-filter-group input[type="radio"] { accent-color: var(--primary); }
+
+/* Rent range slider */
+.rent-slider-wrap { padding: .5rem 0; }
+.rent-slider-values {
+    display: flex;
+    justify-content: space-between;
+    font-size: .8rem;
+    color: var(--muted);
+    margin-bottom: .5rem;
+}
+.range-input {
+    width: 100%;
+    accent-color: var(--primary);
+    cursor: pointer;
+}
+
+/* PG Result Card */
+.result-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+}
+.pg-result-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: box-shadow .2s, transform .2s;
+    cursor: pointer;
+}
+.pg-result-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-3px); }
+.pg-card-img {
+    height: 160px;
+    background: linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,.2);
+    font-size: 3rem;
+    position: relative;
+}
+.pg-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.pg-card-gender-badge {
+    position: absolute;
+    top: .75rem;
+    right: .75rem;
+}
+.pg-card-body { padding: 1rem 1.25rem; }
+.pg-card-name { font-weight: 700; margin-bottom: .2rem; font-size: .95rem; }
+.pg-card-city { color: var(--muted); font-size: .8rem; margin-bottom: .6rem; }
+.pg-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: .75rem 1.25rem;
+    border-top: 1px solid var(--border);
+}
+.pg-price { font-weight: 700; color: var(--primary); font-size: .95rem; }
+.pg-rating { display: flex; align-items: center; gap: .25rem; font-size: .85rem; color: var(--muted); }
+.pg-rating .star { color: #f59e0b; }
+
+/* Skeleton PG card */
+.skeleton-pg-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+}
+.skeleton-pg-img { height: 160px; }
+.skeleton-pg-body { padding: 1rem 1.25rem; }
+
+/* ─── Add PG Multi-step form ─────────────────────────────────────────── */
+.add-pg-page { max-width: 720px; margin: 0 auto; }
+.step-form-section { display: none; }
+.step-form-section.active { display: block; }
+.amenity-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: .75rem;
+}
+.amenity-checkbox {
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: .75rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    cursor: pointer;
+    transition: border-color .2s, background .2s;
+    font-size: .9rem;
+}
+.amenity-checkbox:hover { border-color: var(--primary); }
+.amenity-checkbox input { accent-color: var(--primary); }
+.amenity-checkbox.checked { border-color: var(--primary); background: rgba(37,99,235,.08); }
+.amenity-icon { font-size: 1.2rem; }
+
+.step-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--border);
+}
+
+/* Map container */
+#location-map {
+    width: 100%;
+    height: 300px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    margin-top: .75rem;
+    overflow: hidden;
+}
+
+/* ─── Profile Page ────────────────────────────────────────────────────── */
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+.profile-avatar {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    color: #fff;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.profile-info h2 { margin-bottom: .25rem; }
+.profile-info .badge { margin-top: .25rem; }
+
+/* ─── Admin PG Approval ───────────────────────────────────────────────── */
+.approval-actions { display: flex; gap: .5rem; }
+
+/* ─── Responsive tweaks ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+    .search-layout { flex-direction: column; }
+    .search-filters { width: 100%; position: static; }
+}
+@media (max-width: 600px) {
+    .welcome-banner { flex-direction: column; gap: 1rem; text-align: center; }
+    .result-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Find a PG – PGify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body>
+
+<div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><span class="sidebar-logo">🏠 PGify</span></div>
+        <nav class="sidebar-nav">
+            <a href="/student/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="/student/search" class="active"><span class="nav-icon">🔍</span> Find a PG</a>
+            <a href="/student/booking"><span class="nav-icon">📅</span> My Booking</a>
+            <a href="/student/complaints"><span class="nav-icon">📢</span> Complaints</a>
+            <a href="/student/profile"><span class="nav-icon">👤</span> Profile</a>
+            <div class="sidebar-divider"></div>
+            <a href="#" id="logout-btn"><span class="nav-icon">🚪</span> Logout</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">S</div>
+                <div class="user-info"><div class="user-name" id="sidebar-name">Student</div><div class="user-role">Student</div></div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">☰</button>
+                <h1 class="topbar-title">Find a PG</h1>
+            </div>
+            <div class="topbar-right">
+                <span id="result-count" class="text-muted" style="font-size:.9rem"></span>
+                <button id="theme-toggle" class="theme-toggle">🌙</button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <div class="search-layout">
+                <!-- Filter Sidebar -->
+                <aside class="search-filters">
+                    <div class="card filter-card">
+                        <form id="filter-form">
+                            <div class="filter-section">
+                                <span class="filter-label">City</span>
+                                <input type="text" id="city-input" class="form-control" placeholder="e.g. Delhi, Mumbai…">
+                            </div>
+
+                            <div class="filter-section">
+                                <span class="filter-label">Monthly Rent</span>
+                                <div class="rent-slider-wrap">
+                                    <div class="rent-slider-values">
+                                        <span id="min-rent-label">₹0</span>
+                                        <span id="max-rent-label">₹20,000</span>
+                                    </div>
+                                    <input type="range" id="min-rent" class="range-input" min="0" max="20000" value="0" step="500">
+                                    <input type="range" id="max-rent" class="range-input" min="0" max="20000" value="20000" step="500" style="margin-top:.5rem">
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <span class="filter-label">Gender</span>
+                                <div class="radio-filter-group">
+                                    <label><input type="radio" name="gender" value=""> Any</label>
+                                    <label><input type="radio" name="gender" value="male"> Male Only</label>
+                                    <label><input type="radio" name="gender" value="female"> Female Only</label>
+                                    <label><input type="radio" name="gender" value="both"> Both Genders</label>
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <span class="filter-label">Amenities</span>
+                                <div class="checkbox-group">
+                                    <label><input type="checkbox" name="amenity" value="WiFi"> 📶 WiFi</label>
+                                    <label><input type="checkbox" name="amenity" value="AC"> ❄️ AC</label>
+                                    <label><input type="checkbox" name="amenity" value="Food"> 🍽️ Food</label>
+                                    <label><input type="checkbox" name="amenity" value="Laundry"> 👕 Laundry</label>
+                                    <label><input type="checkbox" name="amenity" value="Parking"> 🅿️ Parking</label>
+                                    <label><input type="checkbox" name="amenity" value="CCTV"> 📹 CCTV</label>
+                                    <label><input type="checkbox" name="amenity" value="Geyser"> 🚿 Geyser</label>
+                                    <label><input type="checkbox" name="amenity" value="Power Backup"> ⚡ Power Backup</label>
+                                </div>
+                            </div>
+
+                            <div class="filter-section">
+                                <span class="filter-label">Sort By</span>
+                                <select id="sort-select" class="form-control">
+                                    <option value="rating_desc">Highest Rated</option>
+                                    <option value="price_asc">Price: Low to High</option>
+                                    <option value="price_desc">Price: High to Low</option>
+                                </select>
+                            </div>
+
+                            <div style="display:flex;gap:.75rem">
+                                <button type="submit" class="btn btn-primary" style="flex:1">Apply Filters</button>
+                                <button type="button" id="filter-reset" class="btn btn-ghost btn-sm">Reset</button>
+                            </div>
+                        </form>
+                    </div>
+                </aside>
+
+                <!-- Results -->
+                <div class="search-results">
+                    <div id="result-grid" class="result-grid">
+                        <!-- Populated by search.js -->
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- PG Detail Modal -->
+<div class="modal-overlay" id="pg-modal-overlay">
+    <div class="modal">
+        <div class="modal-header">
+            <h3 id="modal-pg-name">PG Details</h3>
+            <button class="modal-close" onclick="closePGModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modal-pg-body">
+            <!-- Populated by search.js -->
+        </div>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/search.js"></script>
+<script>
+// Pre-fill city from URL
+const params = new URLSearchParams(window.location.search);
+if (params.get('city')) document.getElementById('city-input').value = params.get('city');
+
+// Load sidebar user
+(async function(){
+    const res = await apiCall('/api/auth/me');
+    if (res.success) {
+        document.getElementById('sidebar-name').textContent = res.data.name;
+        document.getElementById('sidebar-avatar').textContent = res.data.name.charAt(0).toUpperCase();
+    }
+})();
+</script>
+<!-- Add Google Maps JS API key here when available -->
+<!-- <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_KEY&callback=initSearchMap" async defer></script> -->
+</body>
+</html>

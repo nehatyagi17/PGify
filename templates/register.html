@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register – PGify</title>
+    <meta name="description" content="Create your free PGify account — search PGs, book rooms, and manage your stay digitally.">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <script>(function(){const t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();</script>
+</head>
+<body class="auth-page">
+
+    <div class="auth-topbar">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <div class="auth-card" style="max-width:580px">
+        <span class="auth-logo">PGify</span>
+        <div class="auth-logo-sub">Smart PG Management</div>
+
+        <h2>Create Your Account</h2>
+        <p class="auth-subtitle">Join thousands of students and PG owners on PGify</p>
+
+        <form id="register-form">
+            <div class="auth-form-row">
+                <div class="form-group">
+                    <label for="name" class="form-label">Full Name *</label>
+                    <input type="text" id="name" name="name" class="form-control" placeholder="Aarav Sharma" autocomplete="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email" class="form-label">Email Address *</label>
+                    <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+                </div>
+            </div>
+
+            <div class="auth-form-row">
+                <div class="form-group">
+                    <label for="password" class="form-label">Password *</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Min 8 characters" autocomplete="new-password" required minlength="8">
+                    <div class="pwd-strength-wrap"><div id="pwd-strength"></div></div>
+                </div>
+                <div class="form-group">
+                    <label for="confirm_password" class="form-label">Confirm Password *</label>
+                    <input type="password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Repeat password" required>
+                </div>
+            </div>
+
+            <div class="auth-form-row">
+                <div class="form-group">
+                    <label for="phone" class="form-label">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="form-control" placeholder="9876543210">
+                </div>
+                <div class="form-group">
+                    <label for="role" class="form-label">I am a… *</label>
+                    <select id="role" name="role" class="form-control" required>
+                        <option value="">Select Role</option>
+                        <option value="student">Student / Tenant</option>
+                        <option value="owner">PG Owner</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Gender *</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="male" required> Male</label>
+                    <label><input type="radio" name="gender" value="female"> Female</label>
+                    <label><input type="radio" name="gender" value="other"> Other</label>
+                </div>
+            </div>
+
+            <button type="submit" id="register-btn" class="btn btn-primary">Create Account</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Already have an account? <a href="/login">Login here</a></p>
+            <p style="margin-top:.5rem"><a href="/" style="color:rgba(255,255,255,.4);font-size:.82rem">← Back to Home</a></p>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>

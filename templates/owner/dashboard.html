@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Owner Dashboard – PGify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body data-page="owner-dashboard">
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><span class="sidebar-logo">🏠 PGify</span></div>
+        <nav class="sidebar-nav">
+            <a href="/owner/dashboard" class="active"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="/owner/pgs"><span class="nav-icon">🏠</span> My PGs</a>
+            <a href="/owner/add-pg"><span class="nav-icon">➕</span> Add PG</a>
+            <a href="/owner/rooms"><span class="nav-icon">🚪</span> Rooms</a>
+            <a href="/owner/payments"><span class="nav-icon">💳</span> Payments</a>
+            <div class="sidebar-divider"></div>
+            <a href="#" id="logout-btn"><span class="nav-icon">🚪</span> Logout</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">O</div>
+                <div class="user-info"><div class="user-name" id="sidebar-name">Owner</div><div class="user-role">Owner</div></div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">☰</button>
+                <h1 class="topbar-title">Owner Dashboard</h1>
+            </div>
+            <div class="topbar-right">
+                <a href="/owner/add-pg" class="btn btn-primary btn-sm">+ Add PG</a>
+                <button id="theme-toggle" class="theme-toggle">🌙</button>
+            </div>
+        </header>
+
+        <main class="page-content">
+            <!-- Welcome banner -->
+            <div class="welcome-banner" style="background:linear-gradient(135deg,#065f46,#047857,#0d9488)">
+                <div class="welcome-text">
+                    <h2>Welcome back, <span id="welcome-name">Owner</span> 👋</h2>
+                    <p>Manage your PGs, rooms, and booking requests from here.</p>
+                </div>
+                <div class="welcome-emoji">🏢</div>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="stats-grid" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
+                <div class="stat-card"><div class="stat-icon blue">🏠</div><div><div class="stat-value" id="stat-pgs">—</div><div class="stat-label">Total PGs</div></div></div>
+                <div class="stat-card"><div class="stat-icon purple">🚪</div><div><div class="stat-value" id="stat-rooms">—</div><div class="stat-label">Total Rooms</div></div></div>
+                <div class="stat-card"><div class="stat-icon green">👤</div><div><div class="stat-value" id="stat-occupied">—</div><div class="stat-label">Occupied</div></div></div>
+                <div class="stat-card"><div class="stat-icon yellow">📋</div><div><div class="stat-value" id="stat-pending">—</div><div class="stat-label">Pending Bookings</div></div></div>
+                <div class="stat-card"><div class="stat-icon green">💰</div><div><div class="stat-value" id="stat-revenue">—</div><div class="stat-label">This Month</div></div></div>
+            </div>
+
+            <!-- Booking Requests Table -->
+            <div class="card mb-3">
+                <div class="section-header">
+                    <h3 class="section-title">Pending Booking Requests</h3>
+                    <a href="/owner/pgs" class="btn btn-ghost btn-sm">Manage PGs →</a>
+                </div>
+                <div class="table-container">
+                    <table class="table-styled">
+                        <thead>
+                            <tr><th>Student</th><th>PG</th><th>Room</th><th>Rent</th><th>Applied</th><th>Status</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="bookings-tbody">
+                            <tr><td colspan="7" class="text-center text-muted">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+                <div class="card chart-card">
+                    <div class="card-header"><h3>Occupancy by PG</h3></div>
+                    <div class="chart-container"><canvas id="occupancy-chart"></canvas></div>
+                </div>
+                <div class="card chart-card">
+                    <div class="card-header"><h3>Monthly Revenue (₹)</h3></div>
+                    <div class="chart-container"><canvas id="revenue-chart"></canvas></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script>
+(async function(){
+    const res = await apiCall('/api/auth/me');
+    if (!res.success) { window.location.href = '/login'; return; }
+    const u = res.data;
+    if (u.role !== 'owner') { window.location.href = '/login'; return; }
+    document.getElementById('sidebar-name').textContent = u.name;
+    document.getElementById('sidebar-avatar').textContent = u.name.charAt(0).toUpperCase();
+    document.getElementById('welcome-name').textContent = u.name.split(' ')[0];
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Users – PGify Admin</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><span class="sidebar-logo">🏠 PGify</span></div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="/admin/users" class="active"><span class="nav-icon">👥</span> Users</a>
+            <a href="/admin/pgs"><span class="nav-icon">🏠</span> PG Management</a>
+            <a href="/admin/complaints"><span class="nav-icon">📢</span> Complaints</a>
+            <div class="sidebar-divider"></div>
+            <a href="#" id="logout-btn"><span class="nav-icon">🚪</span> Logout</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">A</div>
+                <div class="user-info"><div class="user-name" id="sidebar-name">Admin</div><div class="user-role">Administrator</div></div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">☰</button>
+                <h1 class="topbar-title">Users</h1>
+            </div>
+            <div class="topbar-right">
+                <select id="role-filter" class="form-control" style="width:140px" onchange="loadAdminUsers(this.value)">
+                    <option value="">All Roles</option>
+                    <option value="student">Students</option>
+                    <option value="owner">Owners</option>
+                    <option value="admin">Admins</option>
+                </select>
+                <button id="theme-toggle" class="theme-toggle">🌙</button>
+            </div>
+        </header>
+        <main class="page-content">
+            <div class="card">
+                <div class="table-container">
+                    <table class="table-styled">
+                        <thead>
+                            <tr><th>Name</th><th>Email</th><th>Role</th><th>Phone</th><th>Gender</th><th>Joined</th></tr>
+                        </thead>
+                        <tbody id="users-tbody">
+                            <tr><td colspan="6" class="text-center text-muted">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/booking.js"></script>
+<script>
+(async function(){
+    const res = await apiCall('/api/auth/me');
+    if (!res.success) { window.location.href = '/login'; return; }
+    document.getElementById('sidebar-name').textContent = res.data.name;
+    document.getElementById('sidebar-avatar').textContent = res.data.name.charAt(0).toUpperCase();
+    await loadAdminUsers();
+})();
+</script>
+</body>
+</html>

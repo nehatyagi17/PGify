@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>My Booking – PGify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><span class="sidebar-logo">🏠 PGify</span></div>
+        <nav class="sidebar-nav">
+            <a href="/student/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="/student/search"><span class="nav-icon">🔍</span> Find a PG</a>
+            <a href="/student/booking" class="active"><span class="nav-icon">📅</span> My Booking</a>
+            <a href="/student/complaints"><span class="nav-icon">📢</span> Complaints</a>
+            <a href="/student/profile"><span class="nav-icon">👤</span> Profile</a>
+            <div class="sidebar-divider"></div>
+            <a href="#" id="logout-btn"><span class="nav-icon">🚪</span> Logout</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">S</div>
+                <div class="user-info"><div class="user-name" id="sidebar-name">Student</div><div class="user-role">Student</div></div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">☰</button>
+                <h1 class="topbar-title">My Booking</h1>
+            </div>
+            <div class="topbar-right"><button id="theme-toggle" class="theme-toggle">🌙</button></div>
+        </header>
+        <main class="page-content">
+            <div class="card booking-card mb-3" id="booking-card">
+                <div class="skeleton skeleton-card"></div>
+            </div>
+
+            <div class="card">
+                <div class="section-header">
+                    <h3 class="section-title">Payment History</h3>
+                </div>
+                <div class="table-container">
+                    <table class="table-styled">
+                        <thead>
+                            <tr><th>Month</th><th>PG</th><th>Amount</th><th>Status</th><th>Receipt</th><th>Action</th></tr>
+                        </thead>
+                        <tbody id="all-payments-tbody">
+                            <tr><td colspan="6" class="text-center text-muted">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/booking.js"></script>
+<script>
+(async function(){
+    const res = await apiCall('/api/auth/me');
+    if (!res.success) { window.location.href = '/login'; return; }
+    document.getElementById('sidebar-name').textContent = res.data.name;
+    document.getElementById('sidebar-avatar').textContent = res.data.name.charAt(0).toUpperCase();
+
+    const bres = await apiCall('/api/student/booking');
+    const card = document.getElementById('booking-card');
+    if (!bres.success || !bres.data) {
+        card.innerHTML = `<div class="empty-state"><div class="empty-icon">🏠</div><h3>No Active Booking</h3><p>Find a PG and book a room.</p><a href="/student/search" class="btn btn-primary mt-2">Find a PG</a></div>`;
+    } else {
+        const b = bres.data;
+        card.innerHTML = `
+        <div class="section-header"><h3 class="section-title">${b.pg_name}</h3><span class="badge badge-${b.status}">${b.status}</span></div>
+        <div class="booking-detail">
+            <div class="booking-detail-item"><label>PG Address</label><span>${b.address}, ${b.city}</span></div>
+            <div class="booking-detail-item"><label>Room Number</label><span>${b.room_number}</span></div>
+            <div class="booking-detail-item"><label>Monthly Rent</label><span>₹${b.rent.toLocaleString('en-IN')}</span></div>
+            <div class="booking-detail-item"><label>Move-in Date</label><span>${b.move_in_date || '—'}</span></div>
+            <div class="booking-detail-item"><label>Applied On</label><span>${b.applied_at?.split('T')[0] || '—'}</span></div>
+            <div class="booking-detail-item"><label>Status</label><span class="badge badge-${b.status}">${b.status}</span></div>
+        </div>`;
+    }
+})();
+</script>
+</body>
+</html>

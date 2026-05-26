@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Admin Dashboard – PGify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body data-page="admin-dashboard">
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><span class="sidebar-logo">🏠 PGify</span></div>
+        <nav class="sidebar-nav">
+            <a href="/admin/dashboard" class="active"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="/admin/users"><span class="nav-icon">👥</span> Users</a>
+            <a href="/admin/pgs"><span class="nav-icon">🏠</span> PG Management</a>
+            <a href="/admin/complaints"><span class="nav-icon">📢</span> Complaints</a>
+            <div class="sidebar-divider"></div>
+            <a href="#" id="logout-btn"><span class="nav-icon">🚪</span> Logout</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">A</div>
+                <div class="user-info"><div class="user-name" id="sidebar-name">Admin</div><div class="user-role">Administrator</div></div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">☰</button>
+                <h1 class="topbar-title">Admin Dashboard</h1>
+            </div>
+            <div class="topbar-right"><button id="theme-toggle" class="theme-toggle">🌙</button></div>
+        </header>
+
+        <main class="page-content">
+            <div class="welcome-banner" style="background:linear-gradient(135deg,#4c1d95,#6d28d9,#7c3aed)">
+                <div class="welcome-text">
+                    <h2>Platform Overview 🛡️</h2>
+                    <p>Monitor all activity, approve PGs, and resolve complaints from here.</p>
+                </div>
+                <div class="welcome-emoji">🔮</div>
+            </div>
+
+            <!-- Stat Cards -->
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-icon blue">👥</div><div><div class="stat-value" id="stat-users">—</div><div class="stat-label">Total Users</div></div></div>
+                <div class="stat-card"><div class="stat-icon green">🏠</div><div><div class="stat-value" id="stat-pgs">—</div><div class="stat-label">Total PGs</div></div></div>
+                <div class="stat-card"><div class="stat-icon yellow">📋</div><div><div class="stat-value" id="stat-bookings">—</div><div class="stat-label">Total Bookings</div></div></div>
+                <div class="stat-card"><div class="stat-icon red">📢</div><div><div class="stat-value" id="stat-complaints">—</div><div class="stat-label">Open Complaints</div></div></div>
+            </div>
+
+            <!-- Pending PG Approvals -->
+            <div class="card mb-3">
+                <div class="section-header">
+                    <h3 class="section-title">Pending PG Approvals</h3>
+                    <a href="/admin/pgs" class="btn btn-ghost btn-sm">View All PGs →</a>
+                </div>
+                <div class="table-container">
+                    <table class="table-styled">
+                        <thead>
+                            <tr><th>PG Name</th><th>City</th><th>Owner</th><th>Rent Range</th><th>Gender</th><th>Actions</th></tr>
+                        </thead>
+                        <tbody id="pending-pgs-tbody">
+                            <tr><td colspan="6" class="text-center text-muted">Loading…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div style="display:grid;grid-template-columns:2fr 1fr;gap:1.5rem">
+                <div class="card chart-card">
+                    <div class="card-header"><h3>User Growth (Last 6 Months)</h3></div>
+                    <div class="chart-container"><canvas id="user-growth-chart"></canvas></div>
+                </div>
+                <div class="card chart-card">
+                    <div class="card-header"><h3>Complaints by Status</h3></div>
+                    <div class="chart-container"><canvas id="complaints-chart"></canvas></div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script>
+(async function(){
+    const res = await apiCall('/api/auth/me');
+    if (!res.success) { window.location.href = '/login'; return; }
+    const u = res.data;
+    if (u.role !== 'admin') { window.location.href = '/login'; return; }
+    document.getElementById('sidebar-name').textContent = u.name;
+    document.getElementById('sidebar-avatar').textContent = u.name.charAt(0).toUpperCase();
+})();
+</script>
+</body>
+</html>

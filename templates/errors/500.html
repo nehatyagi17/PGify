@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>500 – Server Error | PGify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+    <style>
+        .error-page{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:2rem;}
+        .error-code{font-size:8rem;font-weight:700;font-family:'Outfit',sans-serif;background:linear-gradient(135deg,#EF4444,#9333ea);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1;}
+        .error-page h2{margin:1rem 0 .75rem;font-size:1.75rem;}
+        .error-page p{color:var(--muted);margin-bottom:2rem;}
+    </style>
+</head>
+<body>
+<div class="error-page">
+    <div>
+        <div class="error-code">500</div>
+        <h2>Internal Server Error</h2>
+        <p>Something went wrong on our end. Our team has been notified. Please try again shortly.</p>
+        <a href="/" class="btn btn-primary">Go Home</a>
+        <button onclick="location.reload()" class="btn btn-ghost" style="margin-left:.75rem">Retry</button>
+    </div>
+</div>
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+</body>
+</html>

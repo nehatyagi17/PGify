@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Profile – PGify</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'light');})();</script>
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header"><span class="sidebar-logo">🏠 PGify</span></div>
+        <nav class="sidebar-nav">
+            <a href="/student/dashboard"><span class="nav-icon">📊</span> Dashboard</a>
+            <a href="/student/search"><span class="nav-icon">🔍</span> Find a PG</a>
+            <a href="/student/booking"><span class="nav-icon">📅</span> My Booking</a>
+            <a href="/student/complaints"><span class="nav-icon">📢</span> Complaints</a>
+            <a href="/student/profile" class="active"><span class="nav-icon">👤</span> Profile</a>
+            <div class="sidebar-divider"></div>
+            <a href="#" id="logout-btn"><span class="nav-icon">🚪</span> Logout</a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-user">
+                <div class="user-avatar" id="sidebar-avatar">S</div>
+                <div class="user-info"><div class="user-name" id="sidebar-name">Student</div><div class="user-role">Student</div></div>
+            </div>
+        </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="main-content">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="hamburger" id="hamburger">☰</button>
+                <h1 class="topbar-title">Profile</h1>
+            </div>
+            <div class="topbar-right"><button id="theme-toggle" class="theme-toggle">🌙</button></div>
+        </header>
+        <main class="page-content">
+            <div style="max-width:600px">
+                <div class="card">
+                    <div class="profile-header">
+                        <div class="profile-avatar" id="profile-avatar">?</div>
+                        <div class="profile-info">
+                            <h2 id="profile-name">—</h2>
+                            <p class="text-muted" id="profile-email">—</p>
+                            <span class="badge badge-approved mt-1" id="profile-role">—</span>
+                        </div>
+                    </div>
+                    <div id="profile-details">
+                        <div class="skeleton skeleton-text mb-2" style="width:60%"></div>
+                        <div class="skeleton skeleton-text" style="width:40%"></div>
+                    </div>
+                </div>
+
+                <div class="card mt-2">
+                    <h3 class="section-title mb-2">Account Details</h3>
+                    <div class="form-group">
+                        <label class="form-label">Full Name</label>
+                        <div class="form-control" id="detail-name" style="background:var(--surface2);cursor:default">—</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email Address</label>
+                        <div class="form-control" id="detail-email" style="background:var(--surface2);cursor:default">—</div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <div class="form-control" id="detail-role" style="background:var(--surface2);cursor:default">—</div>
+                    </div>
+                    <p class="text-muted" style="font-size:.85rem;margin-top:.5rem">Contact support to update your account details.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+<div id="toast-container"></div>
+<script src="/static/js/main.js"></script>
+<script src="/static/js/booking.js"></script>
+<script>
+(async function(){
+    const res = await apiCall('/api/auth/me');
+    if (!res.success) { window.location.href = '/login'; return; }
+    const u = res.data;
+    document.getElementById('sidebar-name').textContent = u.name;
+    document.getElementById('sidebar-avatar').textContent = u.name.charAt(0).toUpperCase();
+    document.getElementById('profile-avatar').textContent = u.name.charAt(0).toUpperCase();
+    document.getElementById('profile-name').textContent = u.name;
+    document.getElementById('profile-email').textContent = u.email;
+    document.getElementById('profile-role').textContent = u.role.charAt(0).toUpperCase() + u.role.slice(1);
+    document.getElementById('detail-name').textContent = u.name;
+    document.getElementById('detail-email').textContent = u.email;
+    document.getElementById('detail-role').textContent = u.role;
+    document.getElementById('profile-details').innerHTML = '';
+})();
+</script>
+</body>
+</html>

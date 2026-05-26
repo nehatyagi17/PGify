@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login – PGify</title>
+    <meta name="description" content="Log in to your PGify account to manage your PG booking, payments, and complaints.">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="/static/css/auth.css">
+    <script>
+        // Apply theme before render to prevent flash
+        (function(){const t=localStorage.getItem('theme')||'light';document.documentElement.setAttribute('data-theme',t);})();
+    </script>
+</head>
+<body class="auth-page">
+
+    <div class="auth-topbar">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">🌙</button>
+    </div>
+
+    <div class="auth-card">
+        <span class="auth-logo">PGify</span>
+        <div class="auth-logo-sub">Smart PG Management</div>
+
+        <h2>Welcome Back 👋</h2>
+        <p class="auth-subtitle">Sign in to your account to continue</p>
+
+        <form id="login-form">
+            <div class="form-group">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="you@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" autocomplete="current-password" required>
+            </div>
+
+            <div class="auth-extras">
+                <label><input type="checkbox" id="remember"> Remember me</label>
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button type="submit" id="login-btn" class="btn btn-primary">Login to PGify</button>
+        </form>
+
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="/register">Register here</a></p>
+            <p style="margin-top:.5rem"><a href="/" style="color:rgba(255,255,255,.4);font-size:.82rem">← Back to Home</a></p>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="/static/js/main.js"></script>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>
