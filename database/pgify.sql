@@ -41,7 +41,7 @@ CREATE TABLE rooms (
   rent INT NOT NULL,
   amenities JSON,
   status ENUM('available','occupied','maintenance') DEFAULT 'available',
-  FOREIGN KEY (pg_id) REFERENCES pgs(id)
+  FOREIGN KEY (pg_id) REFERENCES pgs(id) ON DELETE CASCADE
 );
 
 CREATE TABLE bookings (
@@ -53,9 +53,9 @@ CREATE TABLE bookings (
   applied_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   approved_at TIMESTAMP NULL,
   move_in_date DATE,
-  FOREIGN KEY (student_id) REFERENCES users(id),
-  FOREIGN KEY (room_id) REFERENCES rooms(id),
-  FOREIGN KEY (pg_id) REFERENCES pgs(id)
+  FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (room_id) REFERENCES rooms(id) ON DELETE CASCADE,
+  FOREIGN KEY (pg_id) REFERENCES pgs(id) ON DELETE CASCADE
 );
 
 CREATE TABLE payments (
@@ -68,8 +68,8 @@ CREATE TABLE payments (
   status ENUM('paid','pending') DEFAULT 'pending',
   receipt_number VARCHAR(50) UNIQUE,
   paid_at TIMESTAMP NULL,
-  FOREIGN KEY (booking_id) REFERENCES bookings(id),
-  FOREIGN KEY (student_id) REFERENCES users(id)
+  FOREIGN KEY (booking_id) REFERENCES bookings(id) ON DELETE CASCADE,
+  FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE
 );
 
 CREATE TABLE complaints (
@@ -81,8 +81,8 @@ CREATE TABLE complaints (
   status ENUM('open','in_progress','resolved') DEFAULT 'open',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   resolved_at TIMESTAMP NULL,
-  FOREIGN KEY (student_id) REFERENCES users(id),
-  FOREIGN KEY (pg_id) REFERENCES pgs(id)
+  FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (pg_id) REFERENCES pgs(id) ON DELETE CASCADE
 );
 
 CREATE TABLE reviews (
@@ -91,10 +91,12 @@ CREATE TABLE reviews (
   pg_id INT NOT NULL,
   rating INT CHECK(rating BETWEEN 1 AND 5),
   comment TEXT,
+  sentiment ENUM('positive','neutral','negative') DEFAULT 'neutral',
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-  FOREIGN KEY (student_id) REFERENCES users(id),
-  FOREIGN KEY (pg_id) REFERENCES pgs(id)
+  FOREIGN KEY (student_id) REFERENCES users(id) ON DELETE CASCADE,
+  FOREIGN KEY (pg_id) REFERENCES pgs(id) ON DELETE CASCADE
 );
+
 
 -- Seed admin user — password is 'Admin@123'
 -- Hash generated with: python -c "from flask_bcrypt import Bcrypt; print(Bcrypt().generate_password_hash('Admin@123').decode())"

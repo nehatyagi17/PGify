@@ -188,14 +188,27 @@ function renderModal(pg) {
     `).join('');
 
     const reviewsHtml = (pg.reviews || []).length
-        ? (pg.reviews || []).map(rv => `
+        ? (pg.reviews || []).map(rv => {
+            const sentimentColors = {
+                positive: 'background:rgba(16,185,129,0.15);color:#10b981;border:1px solid rgba(16,185,129,0.3)',
+                neutral: 'background:rgba(107,114,128,0.15);color:#6b7280;border:1px solid rgba(107,114,128,0.3)',
+                negative: 'background:rgba(239,68,68,0.15);color:#ef4444;border:1px solid rgba(239,68,68,0.3)'
+            };
+            const sStyle = sentimentColors[rv.sentiment] || sentimentColors.neutral;
+            const sText = rv.sentiment ? (rv.sentiment.charAt(0).toUpperCase() + rv.sentiment.slice(1)) : 'Neutral';
+            
+            return `
             <div class="card" style="margin-bottom:.75rem;padding:1rem">
                 <div class="d-flex justify-between align-center mb-1">
                     <strong>${rv.reviewer}</strong>
-                    <span>${renderStars(rv.rating)}</span>
+                    <div style="display:flex;align-items:center;gap:0.5rem">
+                        <span class="badge" style="font-size:0.7rem;padding:0.1rem 0.4rem;border-radius:4px;font-weight:600;${sStyle}">${sText}</span>
+                        <span>${renderStars(rv.rating)}</span>
+                    </div>
                 </div>
                 <p style="font-size:.9rem;color:var(--muted)">${rv.comment || '—'}</p>
-            </div>`).join('')
+            </div>`;
+        }).join('')
         : '<p class="text-muted">No reviews yet.</p>';
 
     document.getElementById('modal-pg-body').innerHTML = `

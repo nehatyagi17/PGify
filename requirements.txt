@@ -5,3 +5,5 @@ Flask-CORS==4.0.0
 mysql-connector-python==8.3.0
 cloudinary==1.39.0
 python-dotenv==1.0.0
+scikit-learn>=1.0.0
+nltk>=3.6.0

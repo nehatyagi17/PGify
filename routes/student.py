@@ -8,6 +8,7 @@ from datetime import datetime
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt
 from models.db import get_db_connection, get_cursor
+from models.sentiment import predict_sentiment
 
 student_bp = Blueprint('student', __name__)
 
@@ -360,6 +361,8 @@ def submit_review():
         return jsonify({"success": False, "data": None,
                         "message": "Rating must be an integer between 1 and 5"}), 400
 
+    sentiment = predict_sentiment(comment)
+
     conn = get_db_connection()
     if not conn:
         return jsonify({"success": False, "data": None, "message": "DB error"}), 500
@@ -372,12 +375,12 @@ def submit_review():
         existing = cursor.fetchone()
         if existing:
             cursor.execute(
-                "UPDATE reviews SET rating=%s, comment=%s WHERE id=%s",
-                (rating, comment, existing['id']))
+                "UPDATE reviews SET rating=%s, comment=%s, sentiment=%s WHERE id=%s",
+                (rating, comment, sentiment, existing['id']))
         else:
             cursor.execute(
-                "INSERT INTO reviews (student_id, pg_id, rating, comment) VALUES (%s,%s,%s,%s)",
-                (sid, pg_id, rating, comment))
+                "INSERT INTO reviews (student_id, pg_id, rating, comment, sentiment) VALUES (%s,%s,%s,%s,%s)",
+                (sid, pg_id, rating, comment, sentiment))
 
         # Refresh average rating on PG
         cursor.execute(
@@ -410,8 +413,8 @@ def search_pgs():
 
     cursor = get_cursor(conn)
     try:
-        conditions = ["p.is_approved = 1", "p.rent_min >= %s", "p.rent_max <= %s"]
-        params = [min_rent, max_rent]
+        conditions = ["p.is_approved = 1", "p.rent_min <= %s", "p.rent_max >= %s"]
+        params = [max_rent, min_rent]
 
         if city:
             conditions.append("p.city LIKE %s")
@@ -501,7 +504,7 @@ def get_pg_detail(pg_id):
 
         # Reviews
         cursor.execute("""
-            SELECT rv.rating, rv.comment, rv.created_at, u.name AS reviewer
+            SELECT rv.rating, rv.comment, rv.sentiment, rv.created_at, u.name AS reviewer
             FROM reviews rv JOIN users u ON u.id = rv.student_id
             WHERE rv.pg_id = %s ORDER BY rv.created_at DESC LIMIT 10
         """, (pg_id,))

@@ -407,6 +407,15 @@ def update_booking(booking_id):
                             "message": "Booking already processed"}), 409
 
         if action == 'approve':
+            # Check room capacity and current occupancy
+            cursor.execute(
+                "SELECT capacity, occupied FROM rooms WHERE id=%s", (booking['room_id'],))
+            room = cursor.fetchone()
+            if not room:
+                return jsonify({"success": False, "data": None, "message": "Room not found"}), 404
+            if room['occupied'] >= room['capacity']:
+                return jsonify({"success": False, "data": None, "message": "Room is already full"}), 409
+
             cursor.execute("""
                 UPDATE bookings SET status='approved', approved_at=NOW()
                 WHERE id=%s
